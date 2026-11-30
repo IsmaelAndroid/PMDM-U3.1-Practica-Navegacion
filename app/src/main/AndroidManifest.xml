@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AndroidManifest.xml → qué pantallas (Activities) tiene la app y qué intents atiende cada una.
+     Cada ejemplo es una mini-app independiente con su propia Activity y su propio NavHost. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.App">
+
+        <!-- Menú principal: MAIN + LAUNCHER = "ponme un icono y ábreme al tocarlo" -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Ejemplos 1, 2 y 3: solo se abren desde el menú (exported="false") -->
+        <activity android:name=".Ejemplo1Activity" android:exported="false" />
+        <activity android:name=".Ejemplo2Activity" android:exported="false" />
+        <activity android:name=".Ejemplo3Activity" android:exported="false" />
+
+        <!-- Ejemplo 4 · DEEP LINKS (§5) — PRIMERA de las dos declaraciones.
+             Este intent-filter le dice a ANDROID: "si alguien abre una URL ismaelagenda://ficha/…,
+             ábreme a mí". exported="true" porque nos lanza el sistema / otra app.
+             (La SEGUNDA declaración, navDeepLink, está en el grafo: Ejemplo4DeepLinks.kt) -->
+        <activity
+            android:name=".Ejemplo4Activity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />               <!-- "quiero VER esto" -->
+                <category android:name="android.intent.category.DEFAULT" />        <!-- obligatoria para recibir intents implícitos -->
+                <category android:name="android.intent.category.BROWSABLE" />      <!-- se puede abrir desde un enlace (navegador, QR, correo) -->
+                <data android:scheme="ismaelagenda" android:host="ficha" />        <!-- el contrato público: ismaelagenda://ficha/… -->
+
+                <!-- TODO 4A.1 — Añade otro <data> con el mismo scheme y host="acerca" -->
+
+                <!-- TODO 4B.1 — Añade otro <data> con el mismo scheme y host="buscar" -->
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>
